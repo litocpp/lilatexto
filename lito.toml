@@ -1,0 +1,26 @@
+[package]
+name = "lilatexto"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "lilatexto"
+module = "lilatexto"
+archive = "lilatexto"
+sources = ["src/lib.cppm", "src/expression.cppm", "src/parser.cpp"]
+
+[profile.base]
+exceptions = false
+rtti = false
+
+[dependencies]
+rstd-std = { version = "0.1.23", pub = true }
+
+[dev-dependencies]
+rstd-test = { version = "0.1.23" }
+rstd-nostd = { version = "0.1.23", usage = "link" }
+
+[[test]]
+name = "lilatexto-tests"
+sources = ["tests/main.cpp", "tests/parser.cpp"]
+link-stdlib = false
